@@ -29,11 +29,11 @@ const bonuses = [
 ];
 
 function renderSample(sample, index, isDetail) {
-  const sizes = '(max-width: 384px) 75vw, (max-width: 720px) 288px, 320px';
+  const sizes = 'auto, (max-width: 384px) 75vw, (max-width: 720px) 288px, clamp(232px, calc(28vw - 14px), 350px)';
   const image = `assets/${sample.file}-${isDetail ? 'detalhe' : 'apercu'}`;
   const height = Math.round(sample.size * (isDetail ? 59 / 112 : 6 / 5));
   return `<a class="sample-card${isDetail ? ' detail' : ''}" href="assets/${sample.file}.webp?v=2" data-sample="${index}">
-    <div class="sample-image"><img src="${image}.webp?v=2" srcset="${image}-432.webp?v=2 432w, ${image}.webp?v=2 ${sample.size}w" sizes="${sizes}" alt="" width="${sample.size}" height="${height}" decoding="async" loading="lazy"></div>
+    <div class="sample-image"><img src="${image}-432.webp?v=2" srcset="${image}-320.webp 320w, ${image}-432.webp?v=2 432w, ${image}.webp?v=2 ${sample.size}w" sizes="${sizes}" alt="" width="${sample.size}" height="${height}" decoding="async" loading="lazy"></div>
     <div class="sample-copy"><small>${sample.family}</small><strong>${isDetail ? sample.detail : sample.title}</strong></div>
   </a>`;
 }
@@ -159,6 +159,7 @@ const fanTemplate = document.createElement('template');
 fanTemplate.innerHTML = document.querySelector('.fan-hero').innerHTML;
 for (const image of fanTemplate.content.querySelectorAll('img')) {
   image.loading = 'lazy';
+  image.sizes = `auto, ${image.sizes}`;
   image.removeAttribute('fetchpriority');
 }
 for (const fan of document.querySelectorAll('[data-fan]:not(.fan-hero)')) {
