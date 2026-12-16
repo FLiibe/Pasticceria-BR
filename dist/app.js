@@ -22,10 +22,10 @@ const themes = [
 ];
 
 const bonuses = [
-  ['Índice por problema', 'assets/bonus-index.webp', 'Parta de um sinal visível e encontre a categoria ou a ficha correspondente.', 'Encontre mais rápido a ficha certa.'],
-  ['Caderno de testes', 'assets/bonus-carnet.webp', 'Anote a receita, o que mudou no preparo e o resultado depois de assar ou esfriar.', 'Compare suas tentativas de uma fornada para outra.'],
-  ['Checklists antes de assar', 'assets/bonus-checklists.webp', 'Tenha à mão os pontos de atenção no preparo, na montagem e no forno.', 'Confira as etapas antes de levar ao forno.'],
-  ['Tabela de pontos e texturas', 'assets/bonus-textures.webp', 'Consulte os pontos de referência para dar estrutura e acabamento a cada preparo.', 'Tenha os pontos principais sempre à mão.'],
+  ['Índice por problema', 'assets/bonus-index.webp?v=5', 'Parta de um sinal visível e encontre a categoria ou a ficha correspondente.', 'Encontre mais rápido a ficha certa.'],
+  ['Caderno de testes', 'assets/bonus-carnet.webp?v=5', 'Anote a receita, o que mudou no preparo e o resultado depois de assar ou esfriar.', 'Compare suas tentativas de uma fornada para outra.'],
+  ['Checklists antes de assar', 'assets/bonus-checklists.webp?v=5', 'Tenha à mão os pontos de atenção no preparo, na montagem e no forno.', 'Confira as etapas antes de levar ao forno.'],
+  ['Tabela de pontos e texturas', 'assets/bonus-textures.webp?v=5', 'Consulte os pontos de referência para dar estrutura e acabamento a cada preparo.', 'Tenha os pontos principais sempre à mão.'],
 ];
 
 function renderSample(sample, index, isDetail) {
@@ -155,17 +155,6 @@ function setupSampleCarousel(row) {
   setPlayback(!reducedMotion.matches);
 }
 
-const fanTemplate = document.createElement('template');
-fanTemplate.innerHTML = document.querySelector('.fan-hero').innerHTML;
-for (const image of fanTemplate.content.querySelectorAll('img')) {
-  image.loading = 'lazy';
-  image.sizes = `auto, ${image.sizes}`;
-  image.removeAttribute('fetchpriority');
-}
-for (const fan of document.querySelectorAll('[data-fan]:not(.fan-hero)')) {
-  fan.append(fanTemplate.content.cloneNode(true));
-}
-
 for (const gallery of document.querySelectorAll('[data-samples]')) {
   const paired = gallery.dataset.samples === 'paired';
   gallery.innerHTML = samples.map((sample, index) => {
@@ -186,7 +175,7 @@ document.querySelector('#bonus-items').innerHTML = bonuses.map(([title, cover, d
   `<article class="bonus-card">
     <div class="bonus-cover" aria-hidden="true">
       <div class="bonus-book">
-        <img src="${cover}" alt="" width="444" height="666" loading="lazy" decoding="async">
+        <img src="${cover}" alt="" width="444" height="628" loading="lazy" decoding="async">
       </div>
     </div>
     <p class="bonus-label">BÔNUS ${index + 1}</p><h3>${title}</h3><p>${description}</p><p class="bonus-result">${benefit}</p>
