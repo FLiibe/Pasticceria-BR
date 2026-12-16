@@ -2,7 +2,7 @@ const samples = [
   { file: 'bolo-solado', title: 'Bolo solado', family: 'Bolos e massas', detail: 'Miolo compacto ou miolo fofo', size: 704 },
   { file: 'recheio', title: 'Recheio que escorre', family: 'Recheios e cremes', detail: 'Camadas firmes ou recheio escorrendo', size: 704 },
   { file: 'brigadeiro', title: 'Brigadeiro açucarado', family: 'Brigadeiros e docinhos', detail: 'Textura granulada ou lisa', size: 704 },
-  { file: 'chantininho', title: 'Chantininho sem ponto', family: 'Coberturas e acabamentos', detail: 'Bico sem definição ou roseta firme', size: 544 },
+  { file: 'chantininho', title: 'Chantininho sem ponto de bico', family: 'Coberturas e acabamentos', detail: 'Bico sem definição ou roseta firme', size: 544 },
   { file: 'ganache-br', title: 'Ganache talhada', family: 'Ganaches e emulsões', detail: 'Gordura separada ou ganache lisa', size: 544 },
 ];
 
@@ -31,9 +31,9 @@ const bonuses = [
 function renderSample(sample, index, isDetail) {
   const sizes = 'auto, (max-width: 384px) 75vw, (max-width: 720px) 288px, clamp(232px, calc(28vw - 14px), 350px)';
   const image = `assets/${sample.file}-${isDetail ? 'detalhe' : 'apercu'}`;
-  const height = Math.round(sample.size * (isDetail ? 59 / 112 : 6 / 5));
-  return `<a class="sample-card${isDetail ? ' detail' : ''}" href="assets/${sample.file}.webp?v=2" data-sample="${index}">
-    <div class="sample-image"><img src="${image}-432.webp?v=2" srcset="${image}-320.webp 320w, ${image}-432.webp?v=2 432w, ${image}.webp?v=2 ${sample.size}w" sizes="${sizes}" alt="" width="${sample.size}" height="${height}" decoding="async" loading="lazy"></div>
+  const height = Math.round(sample.size * (isDetail ? 1 / 2 : 5 / 4));
+  return `<a class="sample-card${isDetail ? ' detail' : ''}" href="assets/${sample.file}.webp?v=4" data-sample="${index}">
+    <div class="sample-image"><img src="${image}-432.webp?v=4" srcset="${image}-320.webp?v=4 320w, ${image}-432.webp?v=4 432w, ${image}.webp?v=4 ${sample.size}w" sizes="${sizes}" alt="" width="${sample.size}" height="${height}" decoding="async" loading="lazy"></div>
     <div class="sample-copy"><small>${sample.family}</small><strong>${isDetail ? sample.detail : sample.title}</strong></div>
   </a>`;
 }
